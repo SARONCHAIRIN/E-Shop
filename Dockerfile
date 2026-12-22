@@ -1,21 +1,22 @@
-# ---------- Build Stage ----------
-FROM  maven:4.0.0-rc-5-amazoncorretto AS builder
+––––– Build Stage –––––
+
+FROM maven:3.9-eclipse-temurin-17 AS builder
 
 WORKDIR /app
+
 COPY pom.xml .
 COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-# ---------- Run Stage ----------
-FROM openjdk:27-ea-slim
+––––– Run Stage –––––
 
-# Set working directory
+FROM eclipse-temurin:17-jre
+
 WORKDIR /app
 
-COPY --from=builder /app/target/*.jar app.jar
-# Expose Spring Boot port
+COPY –from=builder /app/target/*.jar app.jar
+
 EXPOSE 8080
 
-# Run the JAR
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT [“java”, “-jar”, “app.jar”]
