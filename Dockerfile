@@ -1,5 +1,7 @@
-# ---------- Build Stage ----------
-FROM maven:3.9-eclipse-temurin-17 AS builder
+# =========================
+# BUILD STAGE
+# =========================
+FROM maven:3.9.9-eclipse-temurin-17 AS builder
 
 WORKDIR /app
 
@@ -8,15 +10,17 @@ COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-# ---------- Run Stage ----------
-FROM eclipse-temurin:17-jre
+# =========================
+# RUNTIME STAGE
+# =========================
+FROM eclipse-temurin:17-jre-jammy
 
 WORKDIR /app
 
 COPY --from=builder /app/target/*.jar app.jar
 
-ENV JAVA_TOOL_OPTIONS="-Xms128m -Xmx320m -XX:MaxMetaspaceSize=128m"
+EXPOSE 10000
 
-EXPOSE 8080
+ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx256m -XX:MaxMetaspaceSize=96m -XX:+UseSerialGC -XX:ReservedCodeCacheSize=32m"
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
