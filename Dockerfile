@@ -1,4 +1,4 @@
-––––– Build Stage –––––
+Build Stage
 
 FROM maven:3.9-eclipse-temurin-17 AS builder
 
@@ -9,7 +9,7 @@ COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-––––– Run Stage –––––
+Run Stage
 
 FROM eclipse-temurin:17-jre
 
