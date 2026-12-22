@@ -9,7 +9,7 @@ COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-Run Stage
+# Run Stage
 
 FROM eclipse-temurin:17-jre
 
