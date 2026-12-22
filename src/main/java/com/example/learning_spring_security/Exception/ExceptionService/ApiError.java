@@ -1,4 +1,4 @@
-package com.example.learning_spring_security.dto.Response;
+package com.example.learning_spring_security.Exception.ExceptionService;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;

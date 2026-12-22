@@ -1,6 +1,5 @@
 package com.example.learning_spring_security.Exception.ExceptionService;
 
-import com.example.learning_spring_security.dto.Response.ErrorResponse;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
